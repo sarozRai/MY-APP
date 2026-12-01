@@ -15,21 +15,19 @@ const auth = async (req, res, next) => {
 
     const authHeader = req.headers.authorization || req.headers.Authorization;
 
-    // 1. Check Authorization header (Frontend / localStorage flow)
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        return res.status(401).json({
-            success: false,
-            message: "Access denied. No token provided"
-        })
+    if (authHeader && authHeader.startsWith("Bearer ")) {
+        //  "Bearer " lai xodera main token maatra nikalne
+        token = authHeader.split(" ")[1];
     }
 
     //Yo chai token cookie baata aayo vane tyaslai handle garne
     if (!token && req.cookies && req.cookies.token) {
-        token = req.cookies.token;
+        token = req.cookies.authToken;
     }
 
-    //3. "Bearer " lai xodera main token maatra nikalne
-    token = authHeader.split(" ")[1];
+    if (!token) {
+        return res.status(401).json({ message: "Unauthorized: Token missing" });
+    }
 
     try {
         // 4. Token verify garne
