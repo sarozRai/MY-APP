@@ -21,8 +21,9 @@ const auth = async (req, res, next) => {
     }
 
     //Yo chai token cookie baata aayo vane tyaslai handle garne
-    if (!token && req.cookies && req.cookies.token) {
-        token = req.cookies.authToken;
+    if (!token && req.headers.cookie) {
+        const cookie = req.headers.cookie;
+        token = cookie.split("=")[1];
     }
 
     if (!token) {
