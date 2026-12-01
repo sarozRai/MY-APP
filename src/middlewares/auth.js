@@ -10,22 +10,28 @@ const auth = async (req, res, next) => {
     const token = cookie.split("=")[1]
     if (!token) return res.status(401).send("User is not authenticated!")
     */
+
+    let token = null;
+
+    const authHeader = req.headers.authorization || req.headers.Authorization;
+
+    // 1. Check Authorization header (Frontend / localStorage flow)
+    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+        return res.status(401).json({
+            success: false,
+            message: "Access denied. No token provided"
+        })
+    }
+
+    //Yo chai token cookie baata aayo vane tyaslai handle garne
+    if (!token && req.cookies && req.cookies.token) {
+        token = req.cookies.token;
+    }
+
+    //3. "Bearer " lai xodera main token maatra nikalne
+    token = authHeader.split(" ")[1];
+
     try {
-
-        //1. Authorization header nikalne
-        const authHeader = req.headers.authorization || req.headers.Authorization;
-
-        //2. Header navaye wa "Bearer " bata starts navaye block garne
-        if (!authHeader || !authHeader.startsWith("Bearer ")) {
-            return res.status(401).json({
-                success: false,
-                message: "Access denied. No token provided"
-            })
-        }
-
-        //3. "Bearer " lai xodera main token maatra nikalne
-        const token = authHeader.split(" ")[1];
-
         // 4. Token verify garne
         const data = await verifyJWT(token)
 
