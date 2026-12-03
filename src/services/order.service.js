@@ -108,7 +108,7 @@ const orderPaymentViaKhalti = async (id) => {
 const confirmOrderPayment = async (id, status) => {
   const order = await getOrderById(id);
 
-  if (status.toUppercase() !== "COMPLETED") {
+  if (status.toUpperCase() !== "COMPLETED") {
     await Payment.findByIdAndUpdate(order.payment, {
       status: "FAILED"
     })
