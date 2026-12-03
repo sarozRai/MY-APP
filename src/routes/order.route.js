@@ -53,4 +53,11 @@ router.post(
   orderController.orderPaymentViaKhalti,
 );
 
+router.put(
+  "/order/:id/confirm-payment",
+  auth,
+  roleBasedAuth(ROLE_USER),
+  orderController.confirmOrderPayment,
+);
+
 export default router;

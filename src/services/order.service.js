@@ -1,4 +1,4 @@
-import { ORDER_STATUS_CANCELLED } from "../constants/orderStatuses.js";
+import { ORDER_STATUS_CANCELLED, ORDER_STATUS_CONFIRMED } from "../constants/orderStatuses.js";
 import { ROLE_ADMIN } from "../constants/roles.js";
 import Order from "../models/Order.js";
 import Payment from "../models/Payment.js";
@@ -105,6 +105,25 @@ const orderPaymentViaKhalti = async (id) => {
   });
 };
 
+const confirmOrderPayment = async (id, status) => {
+  const order = await getOrderById(id);
+
+  if (status.toUppercase() !== "COMPLETED") {
+    await Payment.findByIdAndUpdate(order.payment, {
+      status: "FAILED"
+    })
+
+    throw {
+      status: 400,
+      message: "Payment failed!"
+    }
+  }
+
+  await Payment.findByIdAndUpdate(order.payment, { status: "SUCCESS" })
+
+  await Order.findByIdAndUpdate(id, { status: ORDER_STATUS_CONFIRMED }, { new: true })
+}
+
 export default {
   createOrder,
   getOrders,
@@ -113,4 +132,5 @@ export default {
   cancelOrder,
   deleteOrder,
   orderPaymentViaKhalti,
+  confirmOrderPayment
 };

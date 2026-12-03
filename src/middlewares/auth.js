@@ -13,6 +13,7 @@ const auth = async (req, res, next) => {
 
     let token = null;
 
+    // cookie local storage baata aayou vane tyaslai handle garne 
     const authHeader = req.headers.authorization || req.headers.Authorization;
 
     if (authHeader && authHeader.startsWith("Bearer ")) {
