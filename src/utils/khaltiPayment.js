@@ -3,7 +3,7 @@ import config from "../config/config.js";
 
 const payViaKhalti = async (data) => {
   const body = {
-    return_url: config.appUrl,
+    return_url: `${config.appUrl}/orders/${data.id}/payment`,
     website_url: config.appUrl,
     amount: data.amount * 100,
     purchase_order_id: data.purchaseOrderId,
