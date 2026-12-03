@@ -121,7 +121,7 @@ const confirmOrderPayment = async (id, status) => {
 
   await Payment.findByIdAndUpdate(order.payment, { status: "SUCCESS" })
 
-  await Order.findByIdAndUpdate(id, { status: ORDER_STATUS_CONFIRMED }, { new: true })
+  return await Order.findByIdAndUpdate(id, { status: ORDER_STATUS_CONFIRMED }, { new: true })
 }
 
 export default {
