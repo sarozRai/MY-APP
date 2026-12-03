@@ -69,7 +69,7 @@ const orderPaymentViaKhalti = async (req, res) => {
 const confirmOrderPayment = async (req, res) => {
   if (!req.body?.status) return res.status(400).send("Payment Status is required")
   try {
-    const response = await orderService.confirmOrderPayment(req.params.id, req.body?.status);
+    const response = await orderService.confirmOrderPayment(req.params.id, req.body.status);
     return res.send(response);
   } catch (error) {
     return res.status(400).send(error.message);
