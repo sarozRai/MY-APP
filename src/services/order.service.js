@@ -8,7 +8,7 @@ import { payViaKhalti } from "../utils/khaltiPayment.js";
 const getOrders = async () => {
   const orders = await Order.find()
     .sort({ createdAt: -1 })
-    .populate("user", "name email")
+    .populate("user", "name email phone")
     .populate(
       "orderItems.product",
       "name category brand price description images quantity",
