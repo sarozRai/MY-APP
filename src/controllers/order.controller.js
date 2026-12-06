@@ -103,7 +103,7 @@ const updateOrderStatus = async (req, res) => {
   }
 
 }
-}
+
 
 export default {
   createOrder,
