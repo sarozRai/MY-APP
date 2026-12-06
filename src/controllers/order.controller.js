@@ -80,7 +80,7 @@ const updateOrderStatus = async (req, res) => {
 
   try {
     const orderId = req.params.id;
-    const newStatus = req.body;
+    const newStatus = req.body.status;
 
     if (!newStatus) {
       res.status(400).json({
