@@ -2,7 +2,7 @@ import orderService from "../services/order.service.js";
 
 const getOrders = async (req, res) => {
   try {
-    const orders = await orderService.getOrders();
+    const orders = await orderService.getOrders(req.query?.status);
     return res.send(orders);
   } catch (error) {
     return res.status(400).send(error.message);

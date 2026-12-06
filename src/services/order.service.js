@@ -5,8 +5,11 @@ import Payment from "../models/Payment.js";
 import crypto from "crypto";
 import { payViaKhalti } from "../utils/khaltiPayment.js";
 
-const getOrders = async () => {
-  const orders = await Order.find()
+const getOrders = async (status) => {
+  let filter = {}
+
+  if (status) filter.status = status;
+  const orders = await Order.find(filter)
     .sort({ createdAt: -1 })
     .populate("user", "name email phone")
     .populate(
