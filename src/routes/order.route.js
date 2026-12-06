@@ -46,6 +46,8 @@ router.post(
   orderController.createOrder,
 );
 
+router.put("/order/:id/update-status", auth, roleBasedAuth(ROLE_ADMIN), orderController.updateOrderStatus)
+
 router.post(
   "/order/:id/payment/khalti",
   auth,
@@ -59,5 +61,7 @@ router.put(
   roleBasedAuth(ROLE_USER),
   orderController.confirmOrderPayment,
 );
+
+
 
 export default router;

@@ -125,6 +125,19 @@ const confirmOrderPayment = async (id, status) => {
   return await Order.findByIdAndUpdate(id, { status: ORDER_STATUS_CONFIRMED }, { new: true })
 }
 
+const updateOrderStatus = async (id, newStatus) => {
+  const order = await getOrderById(id);
+
+  if (!order) {
+    throw new Error("Order not found")
+  }
+
+
+
+  return Order.findByIdAndUpdate(id, { status: newStatus }, { new: true })
+
+}
+
 export default {
   createOrder,
   getOrders,
@@ -133,5 +146,6 @@ export default {
   cancelOrder,
   deleteOrder,
   orderPaymentViaKhalti,
-  confirmOrderPayment
+  confirmOrderPayment,
+  updateOrderStatus
 };

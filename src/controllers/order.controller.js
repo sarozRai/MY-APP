@@ -76,6 +76,35 @@ const confirmOrderPayment = async (req, res) => {
   }
 };
 
+const updateOrderStatus = async (req, res) => {
+
+  try {
+    const orderId = req.params.id;
+    const newStatus = req.body;
+
+    if (!newStatus) {
+      res.status(400).json({
+        success: false,
+        message: 'Order status required'
+      })
+    }
+
+    const response = await orderService.updateOrderStatus(orderId, newStatus);
+
+    return res.status(200).json({
+      success: true,
+      message: "Order status successfully updated",
+      data: response
+    })
+
+  } catch (error) {
+    return res.status(400).send(error.message);
+
+  }
+
+}
+}
+
 export default {
   createOrder,
   getOrders,
@@ -84,5 +113,6 @@ export default {
   cancelOrder,
   deleteOrder,
   orderPaymentViaKhalti,
-  confirmOrderPayment
+  confirmOrderPayment,
+  updateOrderStatus
 };
