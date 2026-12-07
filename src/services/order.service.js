@@ -20,8 +20,8 @@ const getOrders = async (status) => {
   return orders;
 };
 
-const getOrderByUser = async (userId) => {
-  const order = await Order.find({ user: userId })
+const getOrderByUser = async (userId, status) => {
+  const order = await Order.find({ user: userId, status })
     .sort({ createdAt: -1 })
     .populate("user", "name email")
     .populate(

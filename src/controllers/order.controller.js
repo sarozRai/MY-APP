@@ -11,7 +11,7 @@ const getOrders = async (req, res) => {
 
 const getOrderByUser = async (req, res) => {
   try {
-    const order = await orderService.getOrderByUser(req.user._id);
+    const order = await orderService.getOrderByUser(req.user._id, req.query?.status);
     return res.send(order);
   } catch (error) {
     return res.status(400).send(error.message);
