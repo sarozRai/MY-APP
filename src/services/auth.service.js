@@ -92,7 +92,7 @@ const forgetPassword = async (email) => {
     token: hashedToken,
   });
 
-  const resetPasswordLink = `${config.appUrl}/reset-password/${resetToken}&email=${user?.email}`;
+  const resetPasswordLink = `${config.appUrl}/reset-password/${resetToken}?email=${user?.email}`;
 
   try {
     await sendEmail({
