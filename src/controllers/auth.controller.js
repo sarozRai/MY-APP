@@ -42,7 +42,7 @@ const forgetPassword = async (req, res) => {
 const resetPassword = async (req, res) => {
   try {
     const data = await authService.resetPassword(
-      req.body.password,
+      req.body.newPassword,
       req.params.id,
     );
     return res.send(data);
