@@ -56,7 +56,7 @@ const verifyResetToken = async (req, res) => {
   try {
     const data = await authService.verifyResetToken(req.body.token);
 
-    return res.status(200).json({ success: true, message: "" })
+    return res.status(200).json({ success: true, message: "Valid token", data })
   } catch (error) {
     return res.status(400).send(error.message);
   }
