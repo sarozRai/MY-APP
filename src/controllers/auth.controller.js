@@ -50,4 +50,15 @@ const resetPassword = async (req, res) => {
     return res.status(error?.status || 400).send(error.message);
   }
 };
-export default { login, register, forgetPassword, resetPassword };
+
+
+const verifyResetToken = async (req, res) => {
+  try {
+    const data = await authService.verifyResetToken(req.body.token);
+
+    return res.status(200).json({ success: true, message: "" })
+  } catch (error) {
+    return res.status(400).send(error.message);
+  }
+}
+export default { login, register, forgetPassword, resetPassword, verifyResetToken };

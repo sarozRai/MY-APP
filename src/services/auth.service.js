@@ -138,4 +138,19 @@ const resetPassword = async (password, token) => {
   return user;
 };
 
-export default { register, login, forgetPassword, resetPassword };
+
+const verifyResetToken = async (token) => {
+
+
+  const hashedToken = crypto.createHash("sha256").update(token).digest("hex");
+
+  const user = await ResetPassword.findOne({ token: hashedToken, expiresAt: { $gt: Date.now() } })
+
+  if (!user) {
+    throw new Error("Invalid or expired reset link")
+  }
+
+  return true;
+}
+
+export default { register, login, forgetPassword, resetPassword, verifyResetToken };

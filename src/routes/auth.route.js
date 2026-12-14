@@ -16,4 +16,6 @@ router.post("/forget-password", validate(userForgetPasswordSchema), authControll
 
 router.post("/reset-password/:id", validate(userResetPasswordSchema), authController.resetPassword);
 
+router.post("/reset-password/verify-reset-token", authController.verifyResetToken)
+
 export default router;
