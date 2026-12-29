@@ -8,7 +8,8 @@ const register = async (req, res) => {
 
     const token = generateJWT(newUser);
 
-    res.cookie("authToken", token, { maxAge: 1000 * 60 * 60 * 24 });
+    // res.cookie("authToken", token, { maxAge: 1000 * 60 * 60 * 24 });
+    res.cookie("authToken", token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 1000 * 60 * 60 * 24 });
 
     return res.status(201).send({ ...newUser, token });
   } catch (error) {
@@ -23,7 +24,8 @@ const login = async (req, res) => {
 
     const token = generateJWT(loggedUser);
 
-    res.cookie("authToken", token, { maxAge: 1000 * 60 * 60 * 24 });
+    // res.cookie("authToken", token, {maxAge: 1000 * 60 * 60 * 24 });
+    res.cookie("authToken", token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 1000 * 60 * 60 * 24 });
     return res.send({ ...loggedUser, token });
   } catch (error) {
     return res.status(error?.status || 400).send(error.message);
