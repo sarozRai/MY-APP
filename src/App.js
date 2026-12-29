@@ -3,13 +3,13 @@ import authRouter from "./routes/auth.route.js";
 import userRouter from "./routes/user.route.js";
 import orderRouter from "./routes/order.route.js";
 import productRouter from "./routes/product.route.js";
-import mongoose from "mongoose";
 import connectDB from "./config/database.js";
-import config from "./config/config.js";
 import cors from 'cors';
+import cookieParser from "cookie-parser";
 
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 
 const corsOptions = {
     origin: ['http://localhost:5173', 'http://localhost:3000'], // Allowed domains
