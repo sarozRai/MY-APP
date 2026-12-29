@@ -13,15 +13,18 @@ const auth = async (req, res, next) => {
 
     let token = null;
 
-    // cookie local storage baata aayou vane tyaslai handle garne 
-    const authHeader = req.headers.authorization || req.headers.Authorization;
+    // 1. cookie local storage baata aayou vane tyaslai handle garne 
+    // const authHeader = req.headers.authorization || req.headers.Authorization;
 
-    if (authHeader && authHeader.startsWith("Bearer ")) {
-        //  "Bearer " lai xodera main token maatra nikalne
-        token = authHeader.split(" ")[1];
-    }
+    // if (authHeader && authHeader.startsWith("Bearer ")) {
+    //  "Bearer " lai xodera main token maatra nikalne
+    // token = authHeader.split(" ")[1];
+    // }
 
-    //Yo chai token cookie baata aayo vane tyaslai handle garne
+    //2. httpOnly cookie ko lagi
+    token = req.cookies?.token;
+
+    //2. Yo chai token cookie baata aayo vane tyaslai handle garne
     if (!token && req.headers.cookie) {
         const cookie = req.headers.cookie;
         token = cookie.split("=")[1];
