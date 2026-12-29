@@ -32,6 +32,21 @@ const login = async (req, res) => {
   }
 };
 
+const logout = async (req, res) => {
+  res.clearCookie("authToken", {
+    httpOnly: true,
+    secure: false,
+    sameSite: 'lax',
+    path: "/"
+  });
+
+
+  res.status(200).json({
+    success: true,
+    message: "Logged out successfully"
+  })
+}
+
 const forgetPassword = async (req, res) => {
   try {
     const data = await authService.forgetPassword(req.body.email);
@@ -63,4 +78,4 @@ const verifyResetToken = async (req, res) => {
     return res.status(400).send(error.message);
   }
 }
-export default { login, register, forgetPassword, resetPassword, verifyResetToken };
+export default { login, logout, register, forgetPassword, resetPassword, verifyResetToken };
