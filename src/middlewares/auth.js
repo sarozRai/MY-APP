@@ -22,7 +22,7 @@ const auth = async (req, res, next) => {
     // }
 
     //2. httpOnly cookie ko lagi
-    token = req.cookies?.token;
+    token = req.cookies?.authToken;
 
     //2. Yo chai token cookie baata aayo vane tyaslai handle garne
     if (!token && req.headers.cookie) {
