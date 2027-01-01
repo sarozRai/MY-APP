@@ -11,7 +11,7 @@ const register = async (req, res) => {
     // res.cookie("authToken", token, { maxAge: 1000 * 60 * 60 * 24 });
     res.cookie("authToken", token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 1000 * 60 * 60 * 24 });
 
-    return res.status(201).send({ ...newUser, token });
+    return res.status(201).send(newUser);
   } catch (error) {
     return res.status(error?.status || 400).send(error.message);
   }
@@ -26,8 +26,7 @@ const login = async (req, res) => {
 
     // res.cookie("authToken", token, {maxAge: 1000 * 60 * 60 * 24 });
     res.cookie("authToken", token, { httpOnly: true, secure: true, sameSite: 'lax', path: '/', maxAge: 1000 * 60 * 60 * 24 });
-    console.log(res.getHeader("Set-Cookie"))
-    return res.send({ ...loggedUser, token });
+    return res.send(loggedUser);
   } catch (error) {
     return res.status(error?.status || 400).send(error.message);
   }

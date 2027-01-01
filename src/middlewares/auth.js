@@ -21,8 +21,6 @@ const auth = async (req, res, next) => {
     // token = authHeader.split(" ")[1];
     // }
 
-    console.log("Cookies:", req.cookies);
-    console.log("Raw Cookie:", req.headers.cookie);
     //2. httpOnly cookie ko lagi
     token = req.cookies?.authToken;
 
